@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Eman 💖</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        h1 { color: #d63384; font-size: 24px; margin-bottom: 20px; }
+
+        .buttons { display: flex; gap: 20px; justify-content: center; margin-top: 20px; position: relative; }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #888; color: white; position: absolute; left: 120px; }
+
+        .heart-bg {
+            position: absolute;
+            top: -50px;
+            font-size: 20px;
+            animation: fall 3s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        <h1 id="question">Eman, will you be my Valentine? 🌹</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes 💕</button>
+            <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No 😅</button>
+        </div>
+    </div>
+
+    <div id="music-container"></div>
+
+    <script>
+        // دالة تحريك زر No
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // دالة الاحتفال عند الضغط على Yes
+        function celebrate() {
+            // تغيير النص والصورة
+            document.getElementById('main-card').innerHTML = `
+                <h1 style="font-size: 30px;">Yaaay Eman! 😍❤️❤️</h1>
+                <p style="color: #d63384; font-weight: bold;">Omar is the luckiest person! 🌹</p>
+                <div style="font-size: 50px;">🎊🎈💍</div>
+            `;
+
+            // تشغيل الموسيقى (رابط يوتيوب هادئ)
+            const music = document.getElementById('music-container');
+            music.innerHTML = `<iframe width="0" height="0" src="https://www.youtube.com/embed/K4xLi8IF1FM?autoplay=1" frameborder="0" allow="autoplay"></iframe>`;
+
+            // إطلاق قلوب كثيرة
+            for(let i=0; i<50; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        // دالة إنشاء القلوب المتساقطة
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-bg';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        // قلوب خفيفة في البداية
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
